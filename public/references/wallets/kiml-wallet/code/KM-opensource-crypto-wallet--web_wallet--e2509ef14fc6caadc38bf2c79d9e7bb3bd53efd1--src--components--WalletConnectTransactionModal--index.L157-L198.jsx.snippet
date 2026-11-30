@@ -1,0 +1,65 @@
+{
+	"highlightRanges": [
+		{
+			"first": 157,
+			"last": 198
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"// Review section for a single eth_sendTransaction / eth_signTransaction: the",
+				"// risk banner, the decoded approval summary rows, the decoded method +",
+				"// arguments (or selector + calldata when unknown) and the raw calldata, so the",
+				"// user always sees exactly what the signer will sign (KIML-002).",
+				"const TxCalldataView = ({review}) => {",
+				"  if (!review) {",
+				"    return null;",
+				"  }",
+				"  const {tx, risk} = review;",
+				"  const hasData = !!tx?.data && tx.data !== '0x';",
+				"  return (",
+				"    <>",
+				"      {risk.level === 'danger' && (",
+				"        <div className={styles.dangerBanner}>",
+				"          <GppMaybeOutlinedIcon sx={{fontSize: 18, color: '#e5484d'}} />",
+				"          <p className={styles.dangerBannerText}>{risk.reasons.join(' ')}</p>",
+				"        </div>",
+				"      )}",
+				"      {risk.level === 'warn' && (",
+				"        <div className={styles.batchLimitWarning}>",
+				"          <WarningAmberIcon sx={{fontSize: 16, color: 'var(--warning)'}} />",
+				"          <p className={styles.batchLimitWarningText}>",
+				"            {risk.reasons.join(' ')}",
+				"          </p>",
+				"        </div>",
+				"      )}",
+				"      {risk.rows.map(row => (",
+				"        <MessageValueRow key={row.label} label={row.label} value={row.value} />",
+				"      ))}",
+				"      {review.decoded?.kind === 'decoded' && (",
+				"        <BatchCallDataView",
+				"          call={tx}",
+				"          rowClassName={styles.transferItemView}",
+				"          labelClassName={styles.transferTitle}",
+				"          valueClassName={styles.boxBalance}",
+				"        />",
+				"      )}",
+				"      {hasData && (",
+				"        <MessageValueRow",
+				"          label={review.decoded?.kind === 'decoded' ? 'Raw data' : 'Calldata'}",
+				"          value={tx.data}",
+				"        />",
+				"      )}",
+				"    </>",
+				"  );",
+				"};",
+				"",
+				"const WalletConnectTransactionModal = props => {",
+				"  // Snapshot of the request this modal instance was opened for. Sidebar keys",
+				"  // the modal by request id, so a new request remounts it; what the user"
+			],
+			"startLine": 153
+		}
+	]
+}

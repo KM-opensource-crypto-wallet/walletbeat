@@ -1,0 +1,42 @@
+{
+	"highlightRanges": [
+		{
+			"first": 130,
+			"last": 140
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const LoginScreen = () => {"
+			],
+			"startLine": 48
+		},
+		{
+			"lines": [
+				"  const onKeyDown = useCallback(e => {",
+				"    if (e.key === 'Tab') {",
+				"      e.preventDefault();",
+				"      buttonRef.current?.focus?.();",
+				"    }",
+				"  }, []);",
+				"",
+				"  return (",
+				"    <>",
+				"      <div className={styles.container}>",
+				"        <p className={styles.brand}>{getAppSubTitle()}</p>",
+				"        <p className={styles.title}>Sign in</p>",
+				"        <Formik",
+				"          initialValues={{password: ''}}",
+				"          validationSchema={validationSchemaLogin}",
+				"          onSubmit={onClickLogin}>",
+				"          {({",
+				"            handleChange,",
+				"            handleBlur,",
+				"            handleSubmit,",
+				"            values,"
+			],
+			"startLine": 124
+		}
+	]
+}

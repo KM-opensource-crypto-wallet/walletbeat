@@ -1,0 +1,37 @@
+{
+	"highlightRanges": [
+		{
+			"first": 538,
+			"last": 544
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const createTronDeriveAddress = async (mnemonic, startingIndex) => {",
+				"  return new Promise((resolve, reject) => {"
+			],
+			"startLine": 515
+		},
+		{
+			"lines": [
+				"    };",
+				"    worker.postMessage({mnemonic, startingIndex});",
+				"  });",
+				"};",
+				"export const generateMnemonics = async () => {",
+				"  return {",
+				"    mnemonic: {",
+				"      phrase: bip39.generateMnemonic(),",
+				"    },",
+				"  };",
+				"};",
+				"",
+				"const addDeriveAddressObj = {",
+				"  ethereum: createEVMDeriveAddress,",
+				"  solana: createSolanaDeriveAddresses,"
+			],
+			"startLine": 534
+		}
+	]
+}

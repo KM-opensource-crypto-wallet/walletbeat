@@ -1,0 +1,83 @@
+{
+	"highlightRanges": [
+		{
+			"first": 459,
+			"last": 500
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const WalletConnectTransactionModal = props => {"
+			],
+			"startLine": 200
+		},
+		{
+			"lines": [
+				"  const BatchCallsView = () => {"
+			],
+			"startLine": 417
+		},
+		{
+			"lines": [
+				"    return ("
+			],
+			"startLine": 420
+		},
+		{
+			"lines": [
+				"      </div>",
+				"    );",
+				"  };",
+				"",
+				"  const MessageView = () => {",
+				"    const signTypeData = getTransactionRequestData?.signTypeData;",
+				"    const messageData = getMessageData(method, signTypeData);",
+				"    const isStructured =",
+				"      messageData.type === 'json' &&",
+				"      messageData.value !== null &&",
+				"      typeof messageData.value === 'object';",
+				"",
+				"    const onCopyAll = () => {",
+				"      const text = isStructured",
+				"        ? safelyJsonStringify(messageData.value)",
+				"        : stringifyPrimitive(messageData.value);",
+				"      copyToClipboard(text || '', COPIED_TITLE);",
+				"    };",
+				"",
+				"    return (",
+				"      <div className={styles.contentContainerStyle}>",
+				"        {(isSignBlocked || isOpaqueSign) && (",
+				"          <div className={styles.dangerBanner}>",
+				"            <GppMaybeOutlinedIcon sx={{fontSize: 18, color: '#e5484d'}} />",
+				"            <p className={styles.dangerBannerText}>",
+				"              {isSignBlocked",
+				"                ? 'This account needs a quick update before it can sign this kind of request. Switch off batch sending from the Home screen, then try again.'",
+				"                : 'This request asks you to sign an unreadable code, not a message. It could approve something you cannot see here. Only continue if you trust this site and know why it needs this.'}",
+				"            </p>",
+				"          </div>",
+				"        )}",
+				"        <div className={styles.msgHeaderRow}>",
+				"          <p className={styles.chainTitle} style={{marginTop: 0}}>",
+				"            {'Message'}",
+				"          </p>",
+				"          <button",
+				"            type='button'",
+				"            className={styles.msgCopyAllBtn}",
+				"            onClick={onCopyAll}>",
+				"            <ContentCopyIcon sx={{fontSize: 14, color: 'var(--gray)'}} />",
+				"            <span className={styles.msgCopyAllText}>{'Copy'}</span>",
+				"          </button>",
+				"        </div>",
+				"        <div className={styles.scrollView}>",
+				"          {isStructured ? (",
+				"            <MessageNode value={messageData.value} depth={0} />",
+				"          ) : (",
+				"            <p className={styles.messageStyle}>",
+				"              {messageData.type === 'text'",
+				"                ? messageData.value"
+			],
+			"startLine": 455
+		}
+	]
+}

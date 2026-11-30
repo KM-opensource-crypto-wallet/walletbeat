@@ -1,0 +1,65 @@
+{
+	"highlightRanges": [
+		{
+			"first": 677,
+			"last": 712
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const CommonTransfer = () => {"
+			],
+			"startLine": 111
+		},
+		{
+			"lines": [
+				"",
+				"  const renderSendFundUI = () => {",
+				"    return (",
+				"      <div className={s.formInput}>",
+				"        <p className={s.amountTitle}>{`-${transferData?.amount || 0} ${",
+				"          transferData?.currentCoin?.symbol || ''",
+				"        }`}</p>",
+				"        <p className={s.boxBalance}>",
+				"          {currencySymbol[localCurrency] || ''}",
+				"          {priceValue?.toFixed(2) || '0'}",
+				"        </p>",
+				"        <div className={s.box}>",
+				"          <div className={s.itemView}>",
+				"            <p className={s.title}>{'Chain'}</p>",
+				"            <p className={s.boxBalance}>",
+				"              {transferData?.currentCoin?.chain_display_name}",
+				"            </p>",
+				"          </div>",
+				"          <div className={s.itemView}>",
+				"            <p className={s.title}>{'Asset'}</p>",
+				"            <p",
+				"              className={",
+				"                s.boxBalance",
+				"              }>{`${transferData?.currentCoin?.name} (${transferData?.currentCoin?.symbol})`}</p>",
+				"          </div>",
+				"          <div className={s.itemView}>",
+				"            <p className={s.title}>{'From'}</p>",
+				"            <p className={s.boxBalance}>{`${",
+				"              isCustomAddressNotSupportedChain(chainName)",
+				"                ? transferData?.currentCoin?.address",
+				"                : getCustomizePublicAddress(transferData?.currentCoin?.address)",
+				"            }`}</p>",
+				"          </div>",
+				"          <div className={s.itemView}>",
+				"            <p className={s.title}>{'To'}</p>",
+				"            <p className={s.boxBalance}>{`${",
+				"              isCustomAddressNotSupportedChain(chainName)",
+				"                ? transferData?.toAddress",
+				"                : getCustomizePublicAddress(transferData?.toAddress)",
+				"            }`}</p>",
+				"          </div>",
+				"          {!!transferData?.validName && (",
+				"            <div className={s.itemView}>",
+				"              <p className={s.title}>{'DNS'}</p>"
+			],
+			"startLine": 673
+		}
+	]
+}

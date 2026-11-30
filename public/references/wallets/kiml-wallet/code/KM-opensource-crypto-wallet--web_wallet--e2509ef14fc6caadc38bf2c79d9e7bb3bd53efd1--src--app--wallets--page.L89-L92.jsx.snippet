@@ -1,0 +1,27 @@
+{
+	"highlightRanges": [
+		{
+			"first": 89,
+			"last": 92
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"",
+				"const Wallets = () => {",
+				"  const currentWallet = useSelector(selectCurrentWallet);",
+				"  const allWallets = useSelector(selectAllWallets);",
+				"  const visibleWallets = useMemo(",
+				"    () => allWallets.filter(wallet => !isWalletHiddenAndLocked(wallet)),",
+				"    [allWallets],",
+				"  );",
+				"  const dispatch = useDispatch();",
+				"  const router = useRouter();",
+				"  const [modalVisible, setmodalVisible] = useState(false);",
+				"  const {themeType} = useContext(ThemeContext);"
+			],
+			"startLine": 85
+		}
+	]
+}

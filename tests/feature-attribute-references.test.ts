@@ -63,6 +63,12 @@ const intentionalPropagationDifferences = new Set([
 		outcomeId: 'bulkRequests',
 		path: 'privacy.dataCollection.NATIVE_SWAP.collected[].ref',
 	}),
+	// DOK Wallet's and KIML Wallet's app connection row (Sentry) collects no account address.
+	propagationDifferenceKey({
+		attributeId: 'multiAddressCorrelation',
+		outcomeId: 'bulkRequests',
+		path: 'privacy.dataCollection.APP_CONNECTION.collected[].ref',
+	}),
 	// Orderflow transparency cites only pre-inclusion recipients, i.e. rows that collect
 	// mempool transactions. Ambire's native swap and USDC send rows do not.
 	propagationDifferenceKey({

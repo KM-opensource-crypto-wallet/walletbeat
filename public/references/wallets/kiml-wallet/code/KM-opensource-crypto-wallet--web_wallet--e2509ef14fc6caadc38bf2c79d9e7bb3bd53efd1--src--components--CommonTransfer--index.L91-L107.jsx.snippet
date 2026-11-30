@@ -1,0 +1,40 @@
+{
+	"highlightRanges": [
+		{
+			"first": 91,
+			"last": 107
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"}) => {",
+				"  const formatFee = value =>",
+				"    isRefreshing ? 'Refreshing' : `${value || '0'} ${feeSymbol}`;",
+				"  return (",
+				"    <div className={s.box}>",
+				"      {children}",
+				"      {isEip1559 ? (",
+				"        <>",
+				"          <InfoRow",
+				"            label={'Estimated Fee'}",
+				"            value={formatFee(estimatedFee ?? fee)}",
+				"          />",
+				"          <InfoRow label={'Max Fee'} value={formatFee(fee)} />",
+				"        </>",
+				"      ) : (",
+				"        <InfoRow label={'Network Fee'} value={formatFee(fee)} />",
+				"      )}",
+				"      {maxTotalDisplay != null && (",
+				"        <InfoRow label={'Max Total'} value={maxTotalDisplay} />",
+				"      )}",
+				"    </div>",
+				"  );",
+				"};",
+				"",
+				"const CommonTransfer = () => {"
+			],
+			"startLine": 87
+		}
+	]
+}

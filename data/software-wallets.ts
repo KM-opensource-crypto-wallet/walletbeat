@@ -12,12 +12,14 @@ import { casberi } from './software-wallets/casberi'
 import { cloaked } from './software-wallets/cloaked'
 import { coinbaseWallet } from './software-wallets/coinbase-wallet'
 import { daimo } from './software-wallets/daimo'
+import { dokWallet } from './software-wallets/dok-wallet'
 import { elytro } from './software-wallets/elytro'
 import { family } from './software-wallets/family'
 import { frame } from './software-wallets/frame'
 import { gemwallet } from './software-wallets/gemwallet'
 import { imtoken } from './software-wallets/imtoken'
 import { infinex } from './software-wallets/infinex'
+import { kimlWallet } from './software-wallets/kiml-wallet'
 import { metamask } from './software-wallets/metamask'
 import { mtpelerin } from './software-wallets/mtpelerin'
 import { nufi } from './software-wallets/nufi'
@@ -78,12 +80,14 @@ export const softwareWallets = {
 	cloaked,
 	coinbaseWallet,
 	daimo,
+	dokWallet,
 	elytro,
 	family,
 	frame,
 	gemwallet,
 	imtoken,
 	infinex,
+	kimlWallet,
 	metamask,
 	mtpelerin,
 	nufi,
