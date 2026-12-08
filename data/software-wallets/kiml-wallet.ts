@@ -25,6 +25,12 @@ import { PrivateTransferTechnology } from '@/schema/features/privacy/transaction
 import { WalletProfile } from '@/schema/features/profile'
 import { GuardianPolicyType, GuardianType } from '@/schema/features/security/account-recovery'
 import {
+	BugBountyPlatform,
+	BugBountyProgramAvailability,
+	type BugBountyProgramImplementation,
+	LegalProtectionType,
+} from '@/schema/features/security/bug-bounty-program'
+import {
 	BasicUnlockMechanism,
 	BasicUnlockMechanismSupport,
 } from '@/schema/features/security/duress-resistance'
@@ -837,7 +843,56 @@ export const kimlWallet: SoftwareWallet = {
 					},
 				}),
 			},
-			bugBountyProgram: notSupported,
+			bugBountyProgram: supported<BugBountyProgramImplementation>({
+				ref: [
+					{
+						explanation:
+							'The security policy runs a self-hosted bug bounty that pays rewards for valid reports. Reports go through GitHub private vulnerability reporting, or by email.',
+						label: 'Security policy and bug bounty',
+						url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/0c15e90f288947f9963b960841154211316dd7ce/SECURITY.md#L1-L25',
+					},
+					{
+						explanation:
+							'The mobile apps, web wallets, shared chain code, backend APIs, RPC proxy and smart contracts are all in scope.',
+						label: 'Bug bounty scope',
+						url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/0c15e90f288947f9963b960841154211316dd7ce/SECURITY.md#L27-L48',
+					},
+					{
+						explanation:
+							'Rewards depend on severity, impact and report quality. No fixed amounts are published.',
+						label: 'Bug bounty rewards',
+						url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/0c15e90f288947f9963b960841154211316dd7ce/SECURITY.md#L69-L73',
+					},
+				],
+				availability: BugBountyProgramAvailability.ACTIVE,
+				coverageBreadth: 'FULL_SCOPE',
+				dateStarted: '2026-12-07' as const,
+				disclosure: supported({
+					ref: [
+						{
+							explanation:
+								'Researchers keep details private until a fix is released or for 90 days, whichever comes first.',
+							label: 'Disclosure',
+							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/0c15e90f288947f9963b960841154211316dd7ce/SECURITY.md#L75-L80',
+						},
+					],
+					numberOfDays: 90,
+				}),
+				legalProtections: supported({
+					type: LegalProtectionType.SAFE_HARBOR,
+					ref: [
+						{
+							explanation:
+								'A Safe Harbor section permits good-faith research and commits both companies not to take legal action.',
+							label: 'Safe Harbor',
+							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/0c15e90f288947f9963b960841154211316dd7ce/SECURITY.md#L82-L94',
+						},
+					],
+				}),
+				platform: BugBountyPlatform.SELF_HOSTED,
+				rewards: notSupported,
+				upgradePathAvailable: true,
+			}),
 			duressResistance: {
 				[Variant.MOBILE]: {
 					basicUnlock: {
