@@ -1,0 +1,71 @@
+{
+	"highlightRanges": [
+		{
+			"first": 204,
+			"last": 244
+		}
+	],
+	"segments": [
+		{
+			"lines": [
+				"const saveChoice = enabled => {"
+			],
+			"startLine": 196
+		},
+		{
+			"lines": [
+				"  } catch (e) {",
+				"    // Never let observability break the app.",
+				"  }",
+				"};",
+				"",
+				"/** index.js: starts Sentry before the app loads if the user agreed earlier. */",
+				"export const startSentryIfChosen = () => {",
+				"  let chosen = false;",
+				"  try {",
+				"    chosen = getChoiceStore()?.getBoolean(CHOICE_KEY) === true;",
+				"  } catch (e) {",
+				"    // Never let observability break the app.",
+				"  }",
+				"  if (chosen && !isSentryRunning) {",
+				"    isReportingWanted = true;",
+				"    initSentry();",
+				"  }",
+				"};",
+				"",
+				"/** \"Delete all data\": the next launch asks again before anything is sent. */",
+				"export const clearErrorReportingChoice = () => {",
+				"  getChoiceStore()?.remove(CHOICE_KEY);",
+				"};",
+				"",
+				"// Sentry starts only once the user has agreed to error reports. close()",
+				"// flushes what is queued, then stops the JS client and the native crash",
+				"// reporter; turning reports back on waits for that, or the native shutdown",
+				"// would also stop the new client, and then follows the latest choice.",
+				"// Main calls this with the rehydrated setting, which also keeps the copy",
+				"// above in step with it.",
+				"export const setSentryEnabled = async enabled => {",
+				"  isReportingWanted = enabled;",
+				"  saveChoice(enabled);",
+				"  if (enabled) {",
+				"    await closingSentry;",
+				"    if (isReportingWanted && !isSentryRunning) {",
+				"      initSentry();",
+				"    }",
+				"    return;",
+				"  }",
+				"  if (isSentryRunning) {",
+				"    isSentryRunning = false;",
+				"    closingSentry = Sentry.close();",
+				"    await closingSentry;",
+				"  }",
+				"};",
+				"",
+				"const emitLog = level => (message, attrs) => {",
+				"  const attributes = compact(attrs);",
+				"  devPrint("
+			],
+			"startLine": 199
+		}
+	]
+}
