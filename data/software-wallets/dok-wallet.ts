@@ -300,9 +300,30 @@ const dokSwapQuote: WithRef<DataCollectionByEntity> = {
 
 const sentryRefs = [
 	{
-		explanation: 'Sentry starts at launch in every release build, with no user setting.',
-		label: 'Sentry setup',
-		url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/6e71a111df2feaf18a708c651ac4bd210244edd0/index.js#L114-L117',
+		explanation:
+			'On first launch the app asks whether to send error reports. Nothing is sent before the user chooses.',
+		label: 'Error report prompt',
+		url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/3963df015a6fc79bd94c4bddce1929a10187e6ad/src/components/ModalErrorReporting/index.js#L8-L80',
+	},
+	{
+		explanation: 'The prompt shows until the user makes a choice.',
+		label: 'When the prompt shows',
+		url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/3963df015a6fc79bd94c4bddce1929a10187e6ad/src/components/main.js#L544-L547',
+	},
+	{
+		explanation: 'Sentry starts at launch only for users who agreed.',
+		label: 'Sentry start after consent',
+		url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/3963df015a6fc79bd94c4bddce1929a10187e6ad/index.js#L114-L125',
+	},
+	{
+		explanation: 'Sentry starts or stops when the user changes the choice.',
+		label: 'Sentry on and off',
+		url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/3963df015a6fc79bd94c4bddce1929a10187e6ad/src/services/logger/index.js#L204-L244',
+	},
+	{
+		explanation: 'Error reports can be turned off at any time in Settings.',
+		label: 'Settings switch',
+		url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/3963df015a6fc79bd94c4bddce1929a10187e6ad/src/screens/main/Settings/index.js#L659-L673',
 	},
 	{
 		explanation: 'Events and logs carry an identifier for the app install.',
@@ -315,9 +336,9 @@ const sentryLaunch: WithRef<DataCollectionByEntity> = {
 	ref: sentryRefs,
 	byEntity: sentry,
 	dataCollection: {
-		[PersonalInfo.IP_ADDRESS]: CollectionPolicy.ALWAYS,
-		[PersonalInfo.TRACKING_IDENTIFIER]: CollectionPolicy.ALWAYS,
-		[WalletInfo.USER_ACTIONS]: CollectionPolicy.ALWAYS,
+		[PersonalInfo.IP_ADDRESS]: CollectionPolicy.PROMPTED,
+		[PersonalInfo.TRACKING_IDENTIFIER]: CollectionPolicy.PROMPTED,
+		[WalletInfo.USER_ACTIONS]: CollectionPolicy.PROMPTED,
 		endpoint: RegularEndpoint,
 		multiAddress: null,
 	},
@@ -337,10 +358,10 @@ const sentrySend: WithRef<DataCollectionByEntity> = {
 	],
 	byEntity: sentry,
 	dataCollection: {
-		[PersonalInfo.IP_ADDRESS]: CollectionPolicy.ALWAYS,
-		[PersonalInfo.TRACKING_IDENTIFIER]: CollectionPolicy.ALWAYS,
-		[WalletInfo.ACCOUNT_ADDRESS]: CollectionPolicy.ALWAYS,
-		[WalletInfo.USER_ACTIONS]: CollectionPolicy.ALWAYS,
+		[PersonalInfo.IP_ADDRESS]: CollectionPolicy.PROMPTED,
+		[PersonalInfo.TRACKING_IDENTIFIER]: CollectionPolicy.PROMPTED,
+		[WalletInfo.ACCOUNT_ADDRESS]: CollectionPolicy.PROMPTED,
+		[WalletInfo.USER_ACTIONS]: CollectionPolicy.PROMPTED,
 		endpoint: RegularEndpoint,
 		multiAddress: { type: MultiAddressPolicy.ACTIVE_ADDRESS_ONLY },
 	},
@@ -359,10 +380,10 @@ const sentryConnect: WithRef<DataCollectionByEntity> = {
 	],
 	byEntity: sentry,
 	dataCollection: {
-		[PersonalInfo.IP_ADDRESS]: CollectionPolicy.ALWAYS,
-		[PersonalInfo.TRACKING_IDENTIFIER]: CollectionPolicy.ALWAYS,
-		[WalletInfo.USER_ACTIONS]: CollectionPolicy.ALWAYS,
-		[WalletInfo.WALLET_CONNECTED_DOMAINS]: CollectionPolicy.ALWAYS,
+		[PersonalInfo.IP_ADDRESS]: CollectionPolicy.PROMPTED,
+		[PersonalInfo.TRACKING_IDENTIFIER]: CollectionPolicy.PROMPTED,
+		[WalletInfo.USER_ACTIONS]: CollectionPolicy.PROMPTED,
+		[WalletInfo.WALLET_CONNECTED_DOMAINS]: CollectionPolicy.PROMPTED,
 		endpoint: RegularEndpoint,
 		multiAddress: null,
 	},
@@ -423,7 +444,7 @@ export const dokWallet: SoftwareWallet = {
 		coinspectId: null,
 		contributors: [matanKelly],
 		iconExtension: 'svg',
-		lastUpdated: '2026-12-05',
+		lastUpdated: '2026-12-12',
 		urls: {
 			androidManifestXml:
 				'https://raw.githubusercontent.com/KM-opensource-crypto-wallet/mobile_app/c9d2d09b757d0284737cb8895208d2aeb1b6e477/android/app/src/main/AndroidManifest.xml',
@@ -720,7 +741,7 @@ export const dokWallet: SoftwareWallet = {
 				crashReports: supported<WalletAnalytics>({
 					ref: sentryRefs,
 					entity: sentry,
-					policy: CollectionPolicy.ALWAYS,
+					policy: CollectionPolicy.PROMPTED,
 				}),
 				usage: supported<WalletAnalytics>({
 					ref: [
@@ -741,7 +762,7 @@ export const dokWallet: SoftwareWallet = {
 						},
 					],
 					entity: sentry,
-					policy: CollectionPolicy.ALWAYS,
+					policy: CollectionPolicy.PROMPTED,
 				}),
 			},
 			appIsolation: {
@@ -842,33 +863,33 @@ export const dokWallet: SoftwareWallet = {
 				ref: [
 					{
 						explanation:
-							'The security policy runs a self-hosted bug bounty that pays rewards for valid reports. Reports go through GitHub private vulnerability reporting, or by email.',
+							'The security policy explains how to report a vulnerability privately, through GitHub private vulnerability reporting or by email. It links to the bug bounty in the README.',
 						label: 'Security policy and bug bounty',
-						url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/0c15e90f288947f9963b960841154211316dd7ce/SECURITY.md#L1-L25',
+						url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/3963df015a6fc79bd94c4bddce1929a10187e6ad/SECURITY.md#L5-L14',
 					},
 					{
 						explanation:
 							'The mobile apps, web wallets, shared chain code, backend APIs, RPC proxy and smart contracts are all in scope.',
 						label: 'Bug bounty scope',
-						url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/0c15e90f288947f9963b960841154211316dd7ce/SECURITY.md#L27-L48',
+						url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/3963df015a6fc79bd94c4bddce1929a10187e6ad/readme.md#L142-L158',
 					},
 					{
 						explanation:
-							'Rewards depend on severity, impact and report quality. No fixed amounts are published.',
+							"Critical issues that can lose user funds pay at least $100, up to $1,000. Other valid reports are rewarded at the team's discretion.",
 						label: 'Bug bounty rewards',
-						url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/0c15e90f288947f9963b960841154211316dd7ce/SECURITY.md#L69-L73',
+						url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/3963df015a6fc79bd94c4bddce1929a10187e6ad/readme.md#L176-L182',
 					},
 				],
 				availability: BugBountyProgramAvailability.ACTIVE,
 				coverageBreadth: 'FULL_SCOPE',
-				dateStarted: '2026-12-07' as const,
+				dateStarted: '2026-12-11' as const,
 				disclosure: supported({
 					ref: [
 						{
 							explanation:
-								'Researchers keep details private until a fix is released or for 90 days, whichever comes first.',
+								'Researchers keep details private until 30 days after a fix is released. If there is no fix 90 days after the report, they may publish.',
 							label: 'Disclosure',
-							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/0c15e90f288947f9963b960841154211316dd7ce/SECURITY.md#L75-L80',
+							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/3963df015a6fc79bd94c4bddce1929a10187e6ad/readme.md#L184-L186',
 						},
 					],
 					numberOfDays: 90,
@@ -880,12 +901,16 @@ export const dokWallet: SoftwareWallet = {
 							explanation:
 								'A Safe Harbor section permits good-faith research and commits both companies not to take legal action.',
 							label: 'Safe Harbor',
-							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/0c15e90f288947f9963b960841154211316dd7ce/SECURITY.md#L82-L94',
+							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/3963df015a6fc79bd94c4bddce1929a10187e6ad/readme.md#L188-L196',
 						},
 					],
 				}),
 				platform: BugBountyPlatform.SELF_HOSTED,
-				rewards: notSupported,
+				rewards: supported({
+					currency: 'USD',
+					maximum: 1000,
+					minimum: 100,
+				}),
 				upgradePathAvailable: true,
 			}),
 			duressResistance: {
@@ -1306,7 +1331,7 @@ export const dokWallet: SoftwareWallet = {
 						ref: {
 							explanation:
 								'The repo has a `CHANGELOG.md` file that lists each merged change by month with its pull request.',
-							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/c9d2d09b757d0284737cb8895208d2aeb1b6e477/CHANGELOG.md#not-line-specific',
+							url: 'https://github.com/KM-opensource-crypto-wallet/mobile_app/blob/3963df015a6fc79bd94c4bddce1929a10187e6ad/CHANGELOG.md#not-line-specific',
 						},
 					}),
 				},
